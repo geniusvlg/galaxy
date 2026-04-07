@@ -1320,7 +1320,14 @@ export class CentralSphere {
                                     desktopHelp.classList.add('active');
                                 }
                             }, 200); // Đợi 0.2 giây sau khi overlay tắt
+                        } else {
+                            // API returned success:false or missing config — hide overlay anyway
+                            if (overlay) overlay.style.display = 'none';
                         }
+                    })
+                    .catch(err => {
+                        console.error('❌ Failed to load galaxy config:', err);
+                        if (overlay) overlay.style.display = 'none';
                     });
             } else if (hash.startsWith('#config=')) {
                 try {

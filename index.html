@@ -45,6 +45,25 @@
                             JSON.stringify({ success: true, config: config }),
                             { status: 200, headers: { 'Content-Type': 'application/json' } }
                         );
+                    })
+                    .catch(function() {
+                        // Backend unavailable (e.g. static Netlify deploy) — use local images folder
+                        return new Response(
+                            JSON.stringify({ success: true, config: {
+                                imageUrls: [
+                                    'images/5fhz0ver.gry.jpeg',
+                                    'images/and5bcb2.i0s.jpeg',
+                                    'images/bgcqjh0a.55j.jpeg',
+                                    'images/dderhkan.v4d.jpeg',
+                                    'images/jyg2rqun.1fx.jpeg',
+                                    'images/lzbnesb1.2ca.jpeg',
+                                    'images/mn41lj4p.eq0.jpeg',
+                                    'images/mzbnhhoq.tgu.jpeg',
+                                    'images/qvz5gq44.um2.jpeg'
+                                ]
+                            }}),
+                            { status: 200, headers: { 'Content-Type': 'application/json' } }
+                        );
                     });
             }
             // Block payment / voucher API calls
