@@ -47633,15 +47633,13 @@ M\xE3i b\xEAn nhau!"></textarea>
                   desktopHelp.classList.add("active");
                 }
               }, 200);
+            } else {
+              if (overlay) overlay.style.display = "none";
             }
-          } else {
-            if (overlay) overlay.style.display = "none";
-          }
           }).catch((err) => {
             console.error("\u274C Failed to load galaxy config:", err);
             if (overlay) overlay.style.display = "none";
           });
-        } else if (hash2.startsWith("#config=")) {
           try {
             const base64Config = hash2.replace("#config=", "");
             const configStr = decodeURIComponent(escape(atob(base64Config)));
