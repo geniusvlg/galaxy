@@ -25,6 +25,19 @@
             history.replaceState(null, '', '#id=' + FAKE_GALAXY_ID);
         }
 
+        // Once the loading overlay hides, clean the hash from the URL
+        document.addEventListener('DOMContentLoaded', function() {
+            var overlay = document.getElementById('flower-loading-overlay');
+            if (!overlay) return;
+            var observer = new MutationObserver(function() {
+                if (overlay.style.display === 'none') {
+                    history.replaceState(null, '', window.location.pathname);
+                    observer.disconnect();
+                }
+            });
+            observer.observe(overlay, { attributes: true, attributeFilter: ['style'] });
+        });
+
                 // Intercept sphere.js's fetch to /api/galaxy-configs/site
         // and redirect it to our backend's /api/site-data endpoint instead.
         var _origFetch = window.fetch;
